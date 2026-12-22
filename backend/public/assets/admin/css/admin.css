@@ -1,0 +1,203 @@
+:root {
+    --sd-sidebar-width: 260px;
+    --sd-sidebar-collapsed-width: 78px;
+    --sd-primary: #4f46e5;
+    --sd-primary-hover: #4338ca;
+    --sd-sidebar-bg: #0f172a;
+    --sd-sidebar-border: rgba(255, 255, 255, 0.08);
+    --sd-body-bg: #f1f5f9;
+    --sd-card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+}
+
+[data-bs-theme="dark"] {
+    --sd-body-bg: #0b1120;
+    --sd-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    background-color: var(--sd-body-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.sd-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sd-sidebar {
+    width: var(--sd-sidebar-width);
+    background: var(--sd-sidebar-bg);
+    color: #cbd5e1;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.25s ease, transform 0.25s ease;
+    border-right: 1px solid var(--sd-sidebar-border);
+    z-index: 1040;
+}
+
+.sd-sidebar.collapsed {
+    width: var(--sd-sidebar-collapsed-width);
+}
+
+.sd-sidebar.collapsed .sd-brand-text,
+.sd-sidebar.collapsed .sd-nav-label,
+.sd-sidebar.collapsed .sd-nav-section {
+    display: none;
+}
+
+.sd-sidebar.collapsed .sd-nav-link {
+    justify-content: center;
+    padding-inline: 0.75rem;
+}
+
+.sd-brand {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.25rem;
+    border-bottom: 1px solid var(--sd-sidebar-border);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.sd-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.sd-nav-section {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 1rem 1.25rem 0.35rem;
+    font-weight: 600;
+}
+
+.sd-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    margin: 0.15rem 0.75rem;
+    border-radius: 10px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.18s ease;
+}
+
+.sd-nav-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+.sd-nav-link.active {
+    background: linear-gradient(135deg, var(--sd-primary), #6366f1);
+    color: #ffffff;
+    box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.55);
+}
+
+.sd-nav-link i {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Main Content */
+.sd-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sd-navbar {
+    min-height: 64px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    z-index: 1020;
+}
+
+[data-bs-theme="dark"] .sd-navbar {
+    background-color: rgba(15, 23, 42, 0.88);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.sd-card {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: var(--sd-card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sd-stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.sd-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.sd-table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: #64748b;
+    border-bottom-width: 1px;
+    white-space: nowrap;
+}
+
+/* Skeleton Loader */
+.sd-skeleton {
+    display: inline-block;
+    height: 1em;
+    width: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.16) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.16) 75%);
+    background-size: 200% 100%;
+    animation: sdShimmer 1.4s infinite;
+}
+
+@keyframes sdShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (max-width: 991.98px) {
+    .sd-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+    }
+    .sd-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+}

@@ -1,0 +1,315 @@
+# StayDirect
+
+**Keep More. Book Direct.**
+
+StayDirect adalah platform Direct Booking & Revenue Management untuk hotel independen, villa, resort kecil, guest house, dan homestay.
+
+StayDirect membantu pemilik properti meningkatkan reservasi langsung melalui website resmi, mengurangi ketergantungan terhadap Online Travel Agencies (OTA), serta mengelola ketersediaan properti melalui sinkronisasi kalender dengan platform seperti Airbnb dan Booking.com.
+
+Fokus utama StayDirect bukan sekadar menyediakan teknologi reservasi, melainkan membantu pemilik properti **mempertahankan lebih banyak pendapatan dari setiap pemesanan.**
+
+---
+
+## 1. Product Vision
+
+Membantu pemilik hotel dan villa membangun saluran reservasi langsung yang lebih menguntungkan, mengurangi biaya komisi OTA, dan memberikan kontrol lebih besar terhadap bisnis akomodasi mereka.
+
+### Core Value Proposition
+
+- **Save on OTA Commissions** — Mengurangi biaya komisi dengan meningkatkan reservasi langsung.
+- **Own Your Booking Channel** — Memiliki website reservasi resmi tanpa bergantung sepenuhnya pada marketplace.
+- **Prevent Double Bookings** — Menyatukan ketersediaan kamar melalui sinkronisasi kalender.
+- **Control Your Revenue** — Memantau reservasi, pendapatan, dan potensi penghematan komisi.
+
+## 2. Target Market
+
+StayDirect menargetkan bisnis akomodasi independen:
+
+| Segmen | Kebutuhan |
+|---|---|
+| Private Villa | Reservasi langsung dan sinkronisasi kalender |
+| Boutique Hotel | Website booking profesional |
+| Guest House | Pengelolaan kamar dan reservasi |
+| Homestay | Mengurangi ketergantungan OTA |
+| Small Resort | Pengelolaan beberapa tipe kamar |
+
+Prioritas awal adalah pemilik villa dan hotel independen yang saat ini memperoleh sebagian besar reservasi melalui Airbnb dan Booking.com.
+
+## 3. Core Features
+
+### 3.1 Direct Booking Website
+
+Setiap properti mendapatkan website reservasi sendiri.
+
+Fitur:
+- Landing page properti.
+- Galeri foto dan fasilitas.
+- Informasi tipe kamar atau villa.
+- Harga dan ketersediaan.
+- Formulir reservasi.
+- Reservasi langsung.
+- Integrasi WhatsApp.
+- Informasi lokasi dan kontak.
+- Responsive design.
+
+### 3.2 Booking Management
+
+Dashboard untuk mengelola seluruh reservasi.
+
+Fitur:
+- Daftar reservasi.
+- Detail tamu.
+- Check-in dan check-out.
+- Status reservasi.
+- Status pembayaran.
+- Kalender reservasi.
+- Riwayat pemesanan.
+- Manajemen pembatalan.
+
+### 3.3 OTA Calendar Synchronization
+
+Sinkronisasi ketersediaan properti dengan platform OTA.
+
+Integrasi awal:
+- Airbnb melalui iCal.
+- Booking.com melalui iCal.
+
+Fitur:
+- Import kalender eksternal.
+- Export kalender StayDirect.
+- Sinkronisasi jadwal reservasi.
+- Deteksi tanggal yang bertabrakan.
+- Status sinkronisasi terakhir.
+- Log sinkronisasi dan error.
+
+**Catatan:** Sinkronisasi iCal bersifat periodik dan tidak menjamin pembaruan real-time. Sistem harus menyediakan mekanisme refresh, monitoring, dan penanganan konflik. Integrasi API atau channel manager dapat dipertimbangkan untuk pengembangan selanjutnya.
+
+### 3.4 OTA Commission Savings Calculator
+
+Fitur utama untuk menunjukkan nilai finansial StayDirect.
+
+Pemilik properti dapat memasukkan:
+- Total reservasi OTA per bulan.
+- Total pendapatan OTA.
+- Persentase komisi OTA.
+- Jumlah reservasi langsung.
+- Pendapatan dari reservasi langsung.
+
+Sistem menghitung:
+- Estimasi biaya komisi OTA per bulan.
+- Estimasi biaya komisi OTA per tahun.
+- Potensi penghematan dari reservasi langsung.
+- Perbandingan biaya OTA dan direct booking.
+
+Tujuan fitur ini adalah membuat pemilik properti memahami sendiri berapa banyak pendapatan yang selama ini digunakan untuk membayar komisi OTA.
+
+### 3.5 Revenue Dashboard
+
+Dashboard analitik sederhana.
+
+Informasi:
+- Total reservasi.
+- Total pendapatan.
+- Reservasi langsung.
+- Reservasi OTA.
+- Tingkat okupansi.
+- Rata-rata harga kamar.
+- Estimasi komisi OTA.
+- Potensi penghematan.
+
+### 3.6 Property Management
+
+Manajemen informasi properti.
+
+Fitur:
+- Profil properti.
+- Tipe kamar.
+- Jumlah unit.
+- Harga kamar.
+- Fasilitas.
+- Foto properti.
+- Kebijakan check-in/check-out.
+- Kalender ketersediaan.
+
+---
+
+## 4. User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Super Admin | Mengelola seluruh platform |
+| Property Owner | Mengelola properti dan bisnis |
+| Property Manager | Mengelola operasional properti |
+| Staff | Mengelola reservasi dan tamu |
+| Guest | Melakukan reservasi langsung |
+
+---
+
+## 5. Booking Workflow
+
+1. Pengunjung membuka website resmi properti.
+2. Pengunjung memilih tanggal check-in dan check-out.
+3. Sistem memeriksa ketersediaan kamar.
+4. Pengunjung memilih kamar atau villa.
+5. Pengunjung mengisi informasi tamu.
+6. Sistem membuat permintaan reservasi.
+7. Pemilik atau sistem memproses konfirmasi pembayaran.
+8. Reservasi dikonfirmasi setelah memenuhi ketentuan pembayaran.
+9. Kalender ketersediaan diperbarui.
+10. Kalender OTA diperbarui melalui mekanisme sinkronisasi.
+
+Status reservasi:
+
+- Pending
+- Awaiting Payment
+- Confirmed
+- Checked In
+- Checked Out
+- Cancelled
+
+---
+
+## 6. Technical Architecture
+
+Arsitektur awal dirancang menggunakan pendekatan SaaS multi-tenant agar satu platform dapat melayani banyak properti.
+
+Komponen utama:
+
+- Frontend: Public Booking Website & Owner Dashboard.
+- Backend: REST API.
+- Database: Relational Database.
+- Calendar Integration: iCal Import/Export.
+- Background Jobs: Calendar Synchronization.
+- Storage: Property Images.
+- Authentication: Role-Based Access Control.
+
+### Suggested Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js |
+| UI | React + TypeScript |
+| Backend | Laravel |
+| Database | PostgreSQL |
+| Cache & Queue | Redis |
+| Background Jobs | Laravel Queue |
+| Storage | S3-compatible Storage |
+| Deployment | Docker |
+| Web Server | Nginx / Traefik |
+
+Technology stack dapat disesuaikan berdasarkan kebutuhan implementasi dan biaya operasional.
+
+---
+
+## 7. Multi-Tenant Architecture
+
+Setiap pemilik memiliki lingkungan pengelolaan properti masing-masing.
+
+Prinsip:
+- Setiap properti memiliki tenant.
+- Data reservasi terisolasi berdasarkan tenant.
+- Pengguna hanya dapat mengakses properti sesuai hak akses.
+- Satu tenant dapat memiliki beberapa properti.
+- Setiap properti dapat memiliki beberapa tipe kamar dan unit.
+- Sinkronisasi kalender dikelola berdasarkan properti dan unit terkait.
+
+---
+
+## 8. Development Roadmap
+
+### Phase 1 — Foundation
+- [ ] Project initialization.
+- [ ] Authentication.
+- [ ] Multi-tenant architecture.
+- [ ] User roles and permissions.
+- [ ] Property management.
+
+### Phase 2 — Direct Booking
+- [ ] Public property website.
+- [ ] Room management.
+- [ ] Availability calendar.
+- [ ] Booking engine.
+- [ ] Guest information.
+- [ ] Booking confirmation.
+
+### Phase 3 — OTA Synchronization
+- [ ] iCal import.
+- [ ] iCal export.
+- [ ] Airbnb calendar integration.
+- [ ] Booking.com calendar integration.
+- [ ] Background synchronization.
+- [ ] Conflict detection.
+- [ ] Synchronization logs.
+
+### Phase 4 — Revenue Management
+- [ ] Revenue dashboard.
+- [ ] OTA commission calculator.
+- [ ] Direct booking analytics.
+- [ ] Occupancy reports.
+- [ ] Monthly revenue reports.
+
+### Phase 5 — Payments & Optimization
+- [ ] Payment gateway integration.
+- [ ] Booking payment verification.
+- [ ] Automated notifications.
+- [ ] Booking cancellation workflow.
+- [ ] Performance optimization.
+- [ ] Security audit.
+
+---
+
+## 9. Business Model
+
+StayDirect menggunakan model SaaS berlangganan.
+
+Potensi model pendapatan:
+- Monthly subscription.
+- Annual subscription.
+- Setup fee untuk pembuatan website properti.
+- Premium integration.
+- Additional property or room packages.
+
+Prinsip bisnis utama: menjual penghematan biaya komisi OTA dan peningkatan kontrol reservasi, bukan menjual banyaknya fitur software.
+
+---
+
+## 10. Product Positioning
+
+**Product Category:** Direct Booking & Revenue Platform
+
+**Brand:** StayDirect
+
+**Tagline:** Keep More. Book Direct.
+
+**Primary Message:**
+
+Stop losing revenue to OTA commissions. Give your guests a better way to book directly with your property.
+
+**Value Proposition:**
+
+StayDirect membantu hotel dan pemilik villa meningkatkan reservasi langsung, mengurangi biaya komisi OTA, dan mengelola ketersediaan kamar dari satu dashboard.
+
+---
+
+## 11. Development Principles
+
+- Prioritize business value over unnecessary features.
+- Build a reliable booking workflow.
+- Prevent double booking through availability validation and synchronization safeguards.
+- Keep tenant data isolated.
+- Make the owner dashboard simple and practical.
+- Ensure responsive interfaces across desktop, tablet, and mobile.
+- Maintain transparent revenue and commission calculations.
+- Never claim real-time OTA synchronization when using periodic iCal feeds.
+
+---
+
+## 12. Project Status
+
+**Current Stage:** Product Planning / MVP Development
+
+**Primary Objective:** Build a reliable direct booking platform for independent hotels and villas, with OTA calendar synchronization and measurable commission savings.
+
+---
+
+*StayDirect — Keep More. Book Direct.*

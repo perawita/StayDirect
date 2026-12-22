@@ -1,0 +1,241 @@
+{
+  "info": {
+    "name": "StayDirect Hotel Management System API",
+    "description": "REST API Collection untuk sistem manajemen hotel StayDirect (Laravel 13 + Sanctum)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@staydirect.test\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Me",
+          "request": { "method": "GET", "url": "{{base_url}}/me" }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin Hotel\",\n  \"phone\": \"08110000002\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/profile"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{base_url}}/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Rooms & Room Types",
+      "item": [
+        {
+          "name": "Check Room Availability",
+          "request": { "method": "GET", "url": "{{base_url}}/rooms/availability?check_in_date=2026-12-25&check_out_date=2026-12-28" }
+        },
+        {
+          "name": "List Room Types",
+          "request": { "method": "GET", "url": "{{base_url}}/room-types" }
+        },
+        {
+          "name": "Create Room Type",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"VIP Suite\",\n  \"base_price\": 1200000,\n  \"default_capacity\": 4,\n  \"facilities\": [\"Wi-Fi\", \"AC\", \"Bathtub\"]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/room-types"
+          }
+        },
+        {
+          "name": "List Rooms",
+          "request": { "method": "GET", "url": "{{base_url}}/rooms" }
+        },
+        {
+          "name": "Update Room Status",
+          "request": {
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_status\": \"available\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/rooms/1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guests",
+      "item": [
+        {
+          "name": "List Guests",
+          "request": { "method": "GET", "url": "{{base_url}}/guests" }
+        },
+        {
+          "name": "Create Guest",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Siti Rahma\",\n  \"email\": \"siti@example.com\",\n  \"phone\": \"081234567890\",\n  \"identity_type\": \"ktp\",\n  \"identity_number\": \"3201010101990001\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/guests"
+          }
+        },
+        {
+          "name": "Guest Bookings",
+          "request": { "method": "GET", "url": "{{base_url}}/guests/1/bookings" }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "List Bookings",
+          "request": { "method": "GET", "url": "{{base_url}}/bookings" }
+        },
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guest_id\": 1,\n  \"room_id\": 1,\n  \"check_in_date\": \"2026-12-25\",\n  \"check_out_date\": \"2026-12-28\",\n  \"total_guests\": 2,\n  \"notes\": \"Meminta kamar lantai dua\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/bookings"
+          }
+        },
+        {
+          "name": "Confirm Booking",
+          "request": { "method": "PATCH", "url": "{{base_url}}/bookings/1/confirm" }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Tamu menjadwal ulang\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/bookings/1/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in & Check-out",
+      "item": [
+        {
+          "name": "Today Check-ins",
+          "request": { "method": "GET", "url": "{{base_url}}/check-ins/today" }
+        },
+        {
+          "name": "Process Check-in",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identity_verified\": true,\n  \"deposit_amount\": 200000,\n  \"deposit_payment_method\": \"cash\",\n  \"allow_early_check_in\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/bookings/1/check-in"
+          }
+        },
+        {
+          "name": "Check-out Summary",
+          "request": { "method": "GET", "url": "{{base_url}}/bookings/1/checkout-summary" }
+        },
+        {
+          "name": "Process Check-out",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"additional_charges\": [\n    {\n      \"description\": \"Minibar\",\n      \"category\": \"minibar\",\n      \"quantity\": 1,\n      \"unit_price\": 50000\n    }\n  ],\n  \"late_checkout_fee\": 0,\n  \"use_deposit\": true,\n  \"payment_amount\": 900000,\n  \"payment_method\": \"qris\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/bookings/1/check-out"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments & Invoices",
+      "item": [
+        {
+          "name": "Record Payment",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_id\": 1,\n  \"payment_type\": \"booking_payment\",\n  \"payment_method\": \"bank_transfer\",\n  \"amount\": 500000,\n  \"idempotency_key\": \"pay-001\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/payments"
+          }
+        },
+        {
+          "name": "Refund Payment",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Refund sesuai kebijakan\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/payments/1/refund"
+          }
+        },
+        {
+          "name": "List Invoices",
+          "request": { "method": "GET", "url": "{{base_url}}/invoices" }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Reports",
+      "item": [
+        { "name": "Dashboard Summary", "request": { "method": "GET", "url": "{{base_url}}/dashboard/summary" } },
+        { "name": "Dashboard Revenue", "request": { "method": "GET", "url": "{{base_url}}/dashboard/revenue?days=7" } },
+        { "name": "Dashboard Occupancy", "request": { "method": "GET", "url": "{{base_url}}/dashboard/occupancy?days=7" } },
+        { "name": "Report Bookings", "request": { "method": "GET", "url": "{{base_url}}/reports/bookings?period=month" } },
+        { "name": "Report Revenue", "request": { "method": "GET", "url": "{{base_url}}/reports/revenue?period=month" } },
+        { "name": "Report Occupancy", "request": { "method": "GET", "url": "{{base_url}}/reports/occupancy?period=month" } }
+      ]
+    }
+  ]
+}
