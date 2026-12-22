@@ -7,7 +7,6 @@ import {
   Clock,
   Check,
   ArrowLeft,
-  Sparkles,
 } from 'lucide-react';
 import { ROOMS } from '../data/rooms';
 import { Breadcrumb } from '../components/common/Breadcrumb';
@@ -157,7 +156,7 @@ export const RoomDetailPage: React.FC = () => {
                       key={item}
                       className="flex items-start gap-3 rounded-xl bg-white border border-[#E9E1D2] p-4 text-sm text-[#292D2B]"
                     >
-                      <Sparkles className="h-4 w-4 text-[#C5A46D] shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-[#C5A46D] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}

@@ -7,6 +7,7 @@ import { useBooking } from '../../hooks/useBooking';
 import { useToast } from '../../hooks/useToast';
 import { DatePicker } from '../common/DatePicker';
 import { GuestSelector } from '../common/GuestSelector';
+import { FormSelect } from '../common/FormControls';
 import { calculateNights, formatCurrency, getTodayISO } from '../../utils/format';
 
 interface BookingWidgetProps {
@@ -144,29 +145,18 @@ export const BookingWidget: React.FC<BookingWidgetProps> = ({
 
         <GuestSelector label="Guests" value={guests} onChange={setGuests} max={6} />
 
-        <div className="flex flex-col gap-1.5 w-full">
-          <label
-            htmlFor="hero-room-select"
-            className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#777D77]"
-          >
-            Room / Unit
-          </label>
-          <div className="relative">
-            <BedDouble className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#244A3C]" />
-            <select
-              id="hero-room-select"
-              value={roomId}
-              onChange={(e) => setRoomId(e.target.value)}
-              className="w-full appearance-none rounded-xl border border-[#E9E1D2] bg-[#FAF9F6] pl-10 pr-8 py-2.5 text-sm font-medium text-[#292D2B] focus:border-[#244A3C] focus:outline-none focus:ring-2 focus:ring-[#244A3C]/15"
-            >
-              {ROOMS.map((room) => (
-                <option key={room.id} value={room.id}>
-                  {room.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <FormSelect
+          id="hero-room-select"
+          label="Room / Unit"
+          value={roomId}
+          onChange={setRoomId}
+          leftIcon={<BedDouble className="h-4 w-4" />}
+          surfaceClassName="bg-[#FAF9F6]"
+          options={ROOMS.map((room) => ({
+            value: room.id,
+            label: room.name,
+          }))}
+        />
 
         <motion.button
           whileTap={{ scale: 0.97 }}

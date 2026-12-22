@@ -3,20 +3,25 @@
 use App\Enums\UserRole;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BookingController;
+use App\Http\Controllers\Api\V1\CalendarSyncController;
 use App\Http\Controllers\Api\V1\CheckInController;
 use App\Http\Controllers\Api\V1\CheckOutController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\GuestController;
 use App\Http\Controllers\Api\V1\InvoiceController;
 use App\Http\Controllers\Api\V1\PaymentController;
+use App\Http\Controllers\Api\V1\PublicBookingController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\RoomTypeController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    // Public Auth
+    // Public Auth, Web Direct Booking & iCal Export
     Route::post('login', [AuthController::class, 'login']);
+    Route::get('public/rooms', [PublicBookingController::class, 'rooms']);
+    Route::post('public/bookings', [PublicBookingController::class, 'store']);
+    Route::get('ical/rooms/{room}.ics', [CalendarSyncController::class, 'exportRoomIcs']);
 
     Route::middleware('auth:sanctum')->group(function () {
         // Authenticated Profile
@@ -117,6 +122,18 @@ Route::prefix('v1')->group(function () {
             Route::get('payments', [ReportController::class, 'payments']);
             Route::get('check-ins', [ReportController::class, 'checkIns']);
             Route::get('check-outs', [ReportController::class, 'checkOuts']);
+        });
+
+        // OTA Calendar Sync & Web Calendar Blocks
+        Route::prefix('calendar-sync')->middleware('role:'.UserRole::ADMIN_HOTEL->value.','.UserRole::RECEPTIONIST->value)->group(function () {
+            Route::get('overview', [CalendarSyncController::class, 'overview']);
+            Route::post('feeds', [CalendarSyncController::class, 'storeFeed']);
+            Route::put('feeds/{feed}', [CalendarSyncController::class, 'updateFeed']);
+            Route::delete('feeds/{feed}', [CalendarSyncController::class, 'destroyFeed']);
+            Route::post('feeds/{feed}/sync', [CalendarSyncController::class, 'syncFeed']);
+            Route::post('sync-all', [CalendarSyncController::class, 'syncAll']);
+            Route::post('blocks', [CalendarSyncController::class, 'storeBlock']);
+            Route::delete('blocks/{block}', [CalendarSyncController::class, 'destroyBlock']);
         });
     });
 });

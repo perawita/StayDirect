@@ -57,6 +57,11 @@ class AdminPageController extends Controller
         return view('admin.payments.index');
     }
 
+    public function calendarSync(): View
+    {
+        return view('admin.calendar-sync.index');
+    }
+
     public function reports(): View
     {
         return view('admin.reports.index');

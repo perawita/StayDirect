@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Navigation } from 'lucide-react';
+import {
+  ArrowRight,
+  MapPin,
+  Navigation,
+  Waves,
+  Wifi,
+  Wind,
+  Bath,
+  Car,
+  Utensils,
+  Trees,
+  Bell,
+} from 'lucide-react';
 import { ROOMS } from '../data/rooms';
 import { FACILITIES } from '../data/facilities';
 import { GALLERY_ITEMS } from '../data/gallery';
@@ -8,7 +20,6 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import { HeroSection } from '../components/home/HeroSection';
 import { AboutSection } from '../components/home/AboutSection';
 import { RoomCard } from '../components/accommodation/RoomCard';
-import { FacilityCard } from '../components/home/FacilityCard';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
 import { Lightbox } from '../components/gallery/Lightbox';
 import { WhyChooseUsSection } from '../components/home/WhyChooseUsSection';
@@ -59,19 +70,85 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Facilities Section */}
+      {/* 5. Facilities Section — Kombinasi Table & List (Anti-Card-Overuse) */}
       <section id="facilities" className="py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Facilities"
-            title="Fasilitas Lengkap untuk Kenyamanan Anda"
-            subtitle="Nikmati berbagai fasilitas penunjang yang dirancang untuk menyempurnakan waktu istirahat Anda di Villa Gesing Mas."
-          />
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+            {/* Left: Heading + Service Hours Table */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+              <SectionHeading
+                eyebrow="Facilities"
+                title="Fasilitas Lengkap untuk Kenyamanan Anda"
+                subtitle="Nikmati berbagai fasilitas penunjang yang dirancang untuk menyempurnakan waktu istirahat Anda di Villa Gesing Mas."
+                align="left"
+              />
 
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {FACILITIES.map((facility, index) => (
-              <FacilityCard key={facility.id} facility={facility} index={index} />
-            ))}
+              <div className="overflow-hidden rounded-2xl border border-[#E9E1D2] bg-white">
+                <div className="border-b border-[#E9E1D2] bg-[#FAF9F6] px-5 py-3.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#244A3C]">
+                    Jadwal Operasional &amp; Layanan
+                  </p>
+                </div>
+                <table className="w-full text-left text-sm">
+                  <tbody className="divide-y divide-[#E9E1D2]/80">
+                    <tr>
+                      <td className="px-5 py-3 font-medium text-[#292D2B]">Check-in / Check-out</td>
+                      <td className="px-5 py-3 text-right text-[#777D77]">14:00 / 12:00 WITA</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-3 font-medium text-[#292D2B]">Infinity Pool</td>
+                      <td className="px-5 py-3 text-right text-[#777D77]">07:00 – 21:00 WITA</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-3 font-medium text-[#292D2B]">Sarapan Teras Privat</td>
+                      <td className="px-5 py-3 text-right text-[#777D77]">07:00 – 10:30 WITA</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-3 font-medium text-[#292D2B]">Concierge &amp; Resepsionis</td>
+                      <td className="px-5 py-3 text-right font-medium text-[#244A3C]">24 Jam</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Right: Clean Editorial List */}
+            <div className="lg:col-span-7 divide-y divide-[#E9E1D2] border-y border-[#E9E1D2]">
+              {FACILITIES.map((facility) => {
+                const iconMap = { Waves, Wifi, Wind, Bath, Car, Utensils, Trees, Bell };
+                const IconComponent = iconMap[facility.iconName];
+                return (
+                  <div
+                    key={facility.id}
+                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 transition-colors hover:bg-[#E9E1D2]/15 px-2 -mx-2 rounded-xl"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E9E1D2] bg-white text-[#244A3C] transition-colors group-hover:bg-[#244A3C] group-hover:text-[#C5A46D]">
+                        <IconComponent className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <h3 className="font-serif text-lg font-medium text-[#244A3C]">
+                            {facility.name}
+                          </h3>
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#AD8D57]">
+                            {facility.category}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-sm leading-relaxed text-[#777D77]">
+                          {facility.description}
+                        </p>
+                      </div>
+                    </div>
+                    {facility.hours && (
+                      <span className="shrink-0 self-start sm:self-center rounded-full border border-[#E9E1D2] bg-[#FAF9F6] px-3 py-1 text-[11px] font-medium text-[#292D2B]">
+                        {facility.hours}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

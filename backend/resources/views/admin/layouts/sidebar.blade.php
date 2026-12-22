@@ -16,6 +16,10 @@
             <i class="bi bi-calendar2-check-fill"></i>
             <span class="sd-nav-label">Booking</span>
         </a>
+        <a href="{{ route('admin.calendar-sync.index') }}" class="sd-nav-link {{ request()->routeIs('admin.calendar-sync.*') ? 'active' : '' }}">
+            <i class="bi bi-arrow-repeat"></i>
+            <span class="sd-nav-label">Kalender &amp; Sync OTA</span>
+        </a>
         <a href="{{ route('admin.check-in.index') }}" class="sd-nav-link {{ request()->routeIs('admin.check-in.*') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-in-right"></i>
             <span class="sd-nav-label">Check-in</span>

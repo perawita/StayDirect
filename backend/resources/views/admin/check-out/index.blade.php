@@ -58,73 +58,76 @@
     </div>
 </div>
 
-<!-- Modal Check-out -->
-<div class="modal fade" id="checkOutModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <form id="checkOutForm" class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold">Penyelesaian Tagihan & Check-out</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<!-- Side Drawer Check-out -->
+<div class="offcanvas offcanvas-end sd-side-drawer" tabindex="-1" id="checkOutModal" aria-hidden="true">
+    <form id="checkOutForm" class="d-flex flex-column h-100">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0">Penyelesaian Tagihan & Check-out</h5>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" onclick="sdToggleDrawerSize(this)" title="Perbesar / Perkecil Drawer">
+                    <i class="bi bi-arrows-angle-expand"></i><span>Perbesar</span>
+                </button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="coBookingId">
-                <div class="row g-3 bg-body-tertiary p-3 rounded-3 mb-3 small">
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Nama Tamu</span><strong id="coMGuest">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Kode Booking</span><strong id="coMCode">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Nomor Kamar</span><strong id="coMRoom">-</strong></div>
-                </div>
+        </div>
+        <div class="offcanvas-body flex-grow-1 overflow-auto">
+            <input type="hidden" id="coBookingId">
+            <div class="row g-3 bg-body-tertiary p-3 rounded-3 mb-3 small">
+                <div class="col-md-4"><span class="text-body-secondary d-block">Nama Tamu</span><strong id="coMGuest">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Kode Booking</span><strong id="coMCode">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Nomor Kamar</span><strong id="coMRoom">-</strong></div>
+            </div>
 
-                <div class="mb-3">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <label class="form-label small fw-bold mb-0">Biaya Tambahan (Minibar, Laundry, dll)</label>
-                        <button type="button" id="addChargeRowBtn" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus"></i> Tambah Item</button>
-                    </div>
-                    <div id="additionalChargesList" class="d-flex flex-column gap-2"></div>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label small fw-bold mb-0">Biaya Tambahan (Minibar, Laundry, dll)</label>
+                    <button type="button" id="addChargeRowBtn" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus"></i> Tambah Item</button>
                 </div>
+                <div id="additionalChargesList" class="d-flex flex-column gap-2"></div>
+            </div>
 
-                <div class="row g-3 mb-3">
-                    <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Denda Keterlambatan (Rp)</label>
-                        <input type="number" id="coLateFee" class="form-control" value="0" min="0">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Metode Pembayaran</label>
-                        <select id="coPaymentMethod" class="form-select">
-                            <option value="cash">Cash</option>
-                            <option value="qris">QRIS</option>
-                            <option value="bank_transfer">Bank Transfer</option>
-                            <option value="debit_card">Debit Card</option>
-                            <option value="credit_card">Credit Card</option>
-                            <option value="e_wallet">E-Wallet</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Nominal Pelunasan (Rp)</label>
-                        <input type="number" id="coPaymentAmount" class="form-control fw-bold" value="0" min="0">
-                    </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Denda Keterlambatan (Rp)</label>
+                    <input type="number" id="coLateFee" class="form-control" value="0" min="0">
                 </div>
-
-                <div class="form-check mb-3">
-                    <input class="form-check-input" type="checkbox" id="coUseDeposit" checked>
-                    <label class="form-check-label small fw-semibold" for="coUseDeposit">Gunakan deposit jaminan untuk memotong sisa tagihan</label>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Metode Pembayaran</label>
+                    <select id="coPaymentMethod" class="form-select">
+                        <option value="cash">Cash</option>
+                        <option value="qris">QRIS</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="e_wallet">E-Wallet</option>
+                    </select>
                 </div>
-
-                <div class="border rounded-3 p-3 small">
-                    <div class="d-flex justify-content-between mb-1"><span>Biaya Kamar + Tambahan Sebelumnya</span><span id="coSumRoom">Rp 0</span></div>
-                    <div class="d-flex justify-content-between mb-1"><span>Biaya Tambahan Baru + Denda</span><span id="coSumExtra">Rp 0</span></div>
-                    <div class="d-flex justify-content-between mb-1 text-success"><span>Sudah Dibayar</span><span id="coSumPaid">Rp 0</span></div>
-                    <div class="d-flex justify-content-between mb-1 text-info"><span>Deposit Tersedia</span><span id="coSumDeposit">Rp 0</span></div>
-                    <hr class="my-2">
-                    <div class="d-flex justify-content-between fw-bold fs-6"><span>Sisa Harus Dibayar</span><span class="text-danger" id="coSumRemaining">Rp 0</span></div>
-                    <div class="d-flex justify-content-between text-success small mt-1"><span>Estimasi Pengembalian Deposit</span><span id="coSumRefund">Rp 0</span></div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Nominal Pelunasan (Rp)</label>
+                    <input type="number" id="coPaymentAmount" class="form-control fw-bold" value="0" min="0">
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" id="confirmCheckOutBtn" class="btn btn-success px-4">Konfirmasi Check-out & Terbitkan Invoice</button>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="coUseDeposit" checked>
+                <label class="form-check-label small fw-semibold" for="coUseDeposit">Gunakan deposit jaminan untuk memotong sisa tagihan</label>
             </div>
-        </form>
-    </div>
+
+            <div class="border rounded-3 p-3 small">
+                <div class="d-flex justify-content-between mb-1"><span>Biaya Kamar + Tambahan Sebelumnya</span><span id="coSumRoom">Rp 0</span></div>
+                <div class="d-flex justify-content-between mb-1"><span>Biaya Tambahan Baru + Denda</span><span id="coSumExtra">Rp 0</span></div>
+                <div class="d-flex justify-content-between mb-1 text-success"><span>Sudah Dibayar</span><span id="coSumPaid">Rp 0</span></div>
+                <div class="d-flex justify-content-between mb-1 text-info"><span>Deposit Tersedia</span><span id="coSumDeposit">Rp 0</span></div>
+                <hr class="my-2">
+                <div class="d-flex justify-content-between fw-bold fs-6"><span>Sisa Harus Dibayar</span><span class="text-danger" id="coSumRemaining">Rp 0</span></div>
+                <div class="d-flex justify-content-between text-success small mt-1"><span>Estimasi Pengembalian Deposit</span><span id="coSumRefund">Rp 0</span></div>
+            </div>
+        </div>
+        <div class="sd-drawer-footer d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Batal</button>
+            <button type="submit" id="confirmCheckOutBtn" class="btn btn-success px-4">Konfirmasi Check-out & Terbitkan Invoice</button>
+        </div>
+    </form>
 </div>
 @endsection
 
@@ -201,7 +204,7 @@ async function openCheckOutModal(b) {
         const res = await StayDirect.api(`/bookings/${b.id}/checkout-summary`);
         activeSummary = res.data;
         recalculateCheckOutModal();
-        bootstrap.Modal.getOrCreateInstance(document.getElementById('checkOutModal')).show();
+        bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('checkOutModal')).show();
     } catch (err) {
         StayDirect.toast(err.message, 'danger');
     }
@@ -286,7 +289,7 @@ document.getElementById('checkOutForm').addEventListener('submit', async (e) => 
                 idempotency_key: `co-${id}-${Date.now()}`,
             }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('checkOutModal')).hide();
+        bootstrap.Offcanvas.getInstance(document.getElementById('checkOutModal')).hide();
         StayDirect.toast('Check-out berhasil! Kamar kini berstatus Cleaning & Invoice diterbitkan.');
         loadCheckOutData();
     } catch (err) {

@@ -66,41 +66,44 @@
     </div>
 </div>
 
-<!-- Modal Edit Booking -->
-<div class="modal fade" id="editBookingModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <form id="editBookingForm" class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold">Edit Booking</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<!-- Side Drawer Edit Booking -->
+<div class="offcanvas offcanvas-end sd-side-drawer" tabindex="-1" id="editBookingModal" aria-hidden="true">
+    <form id="editBookingForm" class="d-flex flex-column h-100">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0">Edit Booking</h5>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" onclick="sdToggleDrawerSize(this)" title="Perbesar / Perkecil Drawer">
+                    <i class="bi bi-arrows-angle-expand"></i><span>Perbesar</span>
+                </button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="editBookingId">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Tanggal Check-in</label>
-                        <input type="date" id="editCheckIn" class="form-control" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Tanggal Check-out</label>
-                        <input type="date" id="editCheckOut" class="form-control" required>
-                    </div>
-                    <div class="col-md-12">
-                        <label class="form-label small fw-semibold">Jumlah Tamu</label>
-                        <input type="number" id="editTotalGuests" class="form-control" min="1" required>
-                    </div>
-                    <div class="col-md-12">
-                        <label class="form-label small fw-semibold">Catatan</label>
-                        <textarea id="editNotes" class="form-control" rows="2"></textarea>
-                    </div>
+        </div>
+        <div class="offcanvas-body flex-grow-1 overflow-auto">
+            <input type="hidden" id="editBookingId">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Tanggal Check-in</label>
+                    <input type="date" id="editCheckIn" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Tanggal Check-out</label>
+                    <input type="date" id="editCheckOut" class="form-control" required>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small fw-semibold">Jumlah Tamu</label>
+                    <input type="number" id="editTotalGuests" class="form-control" min="1" required>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small fw-semibold">Catatan</label>
+                    <textarea id="editNotes" class="form-control" rows="2"></textarea>
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" id="saveEditBookingBtn" class="btn btn-primary">Simpan Perubahan</button>
-            </div>
-        </form>
-    </div>
+        </div>
+        <div class="sd-drawer-footer d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Batal</button>
+            <button type="submit" id="saveEditBookingBtn" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+    </form>
 </div>
 @endsection
 
@@ -174,7 +177,7 @@ function openEditBooking(b) {
     document.getElementById('editCheckOut').value = b.check_out_date;
     document.getElementById('editTotalGuests').value = b.total_guests;
     document.getElementById('editNotes').value = b.notes || '';
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('editBookingModal')).show();
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('editBookingModal')).show();
 }
 
 async function confirmBooking(id, btn) {
@@ -236,7 +239,7 @@ document.getElementById('editBookingForm').addEventListener('submit', async (e) 
                 notes: document.getElementById('editNotes').value,
             }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('editBookingModal')).hide();
+        bootstrap.Offcanvas.getInstance(document.getElementById('editBookingModal')).hide();
         StayDirect.toast('Booking berhasil diperbarui.');
         loadBookings(currentPage);
     } catch (err) {

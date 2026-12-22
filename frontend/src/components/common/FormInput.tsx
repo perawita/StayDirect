@@ -22,10 +22,10 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
         <input
           id={inputId}
           ref={ref}
-          className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#292D2B] placeholder:text-[#777D77]/70 transition-all focus:outline-none focus:ring-2 ${
+          className={`w-full min-h-[46px] rounded-xl border bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#292D2B] placeholder:text-[#777D77]/70 transition-all focus:bg-white focus:outline-none focus:ring-2 ${
             error
               ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-              : 'border-[#E9E1D2] focus:border-[#244A3C] focus:ring-[#244A3C]/15'
+              : 'border-[#D9CEBA] hover:border-[#A8B9A1] focus:border-[#244A3C] focus:ring-[#244A3C]/15'
           } ${className}`}
           {...props}
         />

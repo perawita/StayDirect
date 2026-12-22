@@ -201,3 +201,248 @@ body {
         transform: translateX(0);
     }
 }
+
+/* Admin Side Drawer (Tambah & Edit Forms) */
+.sd-side-drawer.offcanvas-end {
+    width: min(100vw, 480px);
+    border-left: 1px solid rgba(148, 163, 184, 0.25);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease-in-out;
+}
+
+.sd-side-drawer.offcanvas-end.expanded {
+    width: min(100vw, 820px);
+}
+
+.sd-side-drawer .offcanvas-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1.15rem 1.5rem;
+}
+
+.sd-side-drawer .offcanvas-body {
+    padding: 1.5rem;
+}
+
+.sd-side-drawer .sd-drawer-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1rem 1.5rem;
+}
+
+/* Custom Form Controls (Input, Textarea, Checkbox, Radio, Button, Select, Date) */
+.form-control {
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 0.575rem 0.875rem;
+    font-size: 0.875rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.form-control:focus {
+    border-color: var(--sd-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+
+.form-check-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1.5px solid rgba(100, 116, 139, 0.55);
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    position: relative;
+}
+
+.form-check-input[type="checkbox"] {
+    border-radius: 0.35rem;
+}
+
+.form-check-input[type="radio"] {
+    border-radius: 9999px;
+}
+
+.form-check-input:checked {
+    background-color: var(--sd-primary);
+    border-color: var(--sd-primary);
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    border-color: var(--sd-primary);
+}
+
+.btn {
+    border-radius: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Custom Select Dropdown */
+.sd-custom-select {
+    position: relative;
+    width: 100%;
+}
+
+.sd-custom-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    padding: 0.575rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sd-custom-select-trigger:focus,
+.sd-custom-select.open .sd-custom-select-trigger {
+    outline: none;
+    border-color: var(--sd-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+
+.sd-custom-select-menu {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    z-index: 1080;
+    width: 100%;
+    min-width: 190px;
+    max-height: 240px;
+    overflow-y: auto;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.2);
+    padding: 0.35rem;
+    display: none;
+}
+
+.sd-custom-select.open .sd-custom-select-menu {
+    display: block;
+}
+
+.sd-custom-select-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border: 0;
+    background: transparent;
+    color: var(--bs-body-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.55rem;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+}
+
+.sd-custom-select-option:hover {
+    background-color: rgba(79, 70, 229, 0.09);
+}
+
+.sd-custom-select-option.selected {
+    background-color: var(--sd-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Custom Date Picker */
+.sd-custom-date {
+    position: relative;
+    width: 100%;
+}
+
+.sd-custom-date-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    padding: 0.575rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sd-custom-date.open .sd-custom-date-trigger,
+.sd-custom-date-trigger:focus {
+    outline: none;
+    border-color: var(--sd-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+
+.sd-custom-date-popover {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    z-index: 1080;
+    width: 280px;
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 14px 34px -6px rgba(15, 23, 42, 0.22);
+    padding: 0.85rem;
+    display: none;
+}
+
+.sd-custom-date.open .sd-custom-date-popover {
+    display: block;
+}
+
+.sd-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.sd-cal-day {
+    height: 32px;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+}
+
+.sd-cal-day:hover:not(:disabled) {
+    background-color: rgba(79, 70, 229, 0.12);
+}
+
+.sd-cal-day.selected {
+    background-color: var(--sd-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.sd-cal-day.today:not(.selected) {
+    outline: 1px solid var(--sd-primary);
+}
+
+.sd-cal-day:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}

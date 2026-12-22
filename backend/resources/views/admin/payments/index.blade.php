@@ -22,7 +22,7 @@
             </select>
             <button id="payFilterBtn" class="btn btn-sm btn-outline-primary">Filter</button>
         </div>
-        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newPaymentModal">
+        <button class="btn btn-sm btn-primary" data-bs-toggle="offcanvas" data-bs-target="#newPaymentModal">
             <i class="bi bi-plus-lg me-1"></i>Catat Pembayaran
         </button>
     </div>
@@ -41,54 +41,57 @@
     </div>
 </div>
 
-<!-- Modal Catat Pembayaran -->
-<div class="modal fade" id="newPaymentModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <form id="newPaymentForm" class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold">Catat Pembayaran Baru</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<!-- Side Drawer Catat Pembayaran -->
+<div class="offcanvas offcanvas-end sd-side-drawer" tabindex="-1" id="newPaymentModal" aria-hidden="true">
+    <form id="newPaymentForm" class="d-flex flex-column h-100">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0">Catat Pembayaran Baru</h5>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" onclick="sdToggleDrawerSize(this)" title="Perbesar / Perkecil Drawer">
+                    <i class="bi bi-arrows-angle-expand"></i><span>Perbesar</span>
+                </button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label small fw-semibold">Booking</label>
-                    <select id="payBookingId" class="form-select" required></select>
+        </div>
+        <div class="offcanvas-body flex-grow-1 overflow-auto">
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Booking</label>
+                <select id="payBookingId" class="form-select" required></select>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Tipe</label>
+                    <select id="payType" class="form-select">
+                        <option value="booking_payment">Pembayaran Kamar</option>
+                        <option value="deposit">Deposit Jaminan</option>
+                    </select>
                 </div>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Tipe</label>
-                        <select id="payType" class="form-select">
-                            <option value="booking_payment">Pembayaran Kamar</option>
-                            <option value="deposit">Deposit Jaminan</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Metode</label>
-                        <select id="payMethod" class="form-select">
-                            <option value="cash">Cash</option>
-                            <option value="qris">QRIS</option>
-                            <option value="bank_transfer">Bank Transfer</option>
-                            <option value="debit_card">Debit Card</option>
-                            <option value="credit_card">Credit Card</option>
-                            <option value="e_wallet">E-Wallet</option>
-                        </select>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label small fw-semibold">Nominal (Rp)</label>
-                        <input type="number" id="payAmount" class="form-control" min="1" required>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label small fw-semibold">Catatan</label>
-                        <input type="text" id="payNotes" class="form-control" placeholder="Opsional">
-                    </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Metode</label>
+                    <select id="payMethod" class="form-select">
+                        <option value="cash">Cash</option>
+                        <option value="qris">QRIS</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="e_wallet">E-Wallet</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Nominal (Rp)</label>
+                    <input type="number" id="payAmount" class="form-control" min="1" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Catatan</label>
+                    <input type="text" id="payNotes" class="form-control" placeholder="Opsional">
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" id="savePaymentBtn" class="btn btn-primary">Simpan Pembayaran</button>
-            </div>
-        </form>
-    </div>
+        </div>
+        <div class="sd-drawer-footer d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Batal</button>
+            <button type="submit" id="savePaymentBtn" class="btn btn-primary">Simpan Pembayaran</button>
+        </div>
+    </form>
 </div>
 @endsection
 
@@ -152,7 +155,7 @@ document.getElementById('newPaymentForm').addEventListener('submit', async (e) =
                 idempotency_key: `adm-pay-${Date.now()}`,
             }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('newPaymentModal')).hide();
+        bootstrap.Offcanvas.getInstance(document.getElementById('newPaymentModal')).hide();
         StayDirect.toast('Pembayaran berhasil dicatat.');
         loadPayments(1);
         loadActiveBookingsForPayment();

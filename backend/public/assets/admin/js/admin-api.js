@@ -264,12 +264,192 @@ window.StayDirect = (() => {
         localStorage.setItem(THEME_KEY, next);
     }
 
+    function enhanceSelect(sel) {
+        if (!sel || sel.dataset.sdEnhanced === '1') return;
+        sel.dataset.sdEnhanced = '1';
+        sel.classList.add('d-none');
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'sd-custom-select';
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'sd-custom-select-trigger';
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'text-truncate';
+        const icon = document.createElement('i');
+        icon.className = 'bi bi-chevron-down small text-body-secondary';
+        trigger.append(labelSpan, icon);
+
+        const menu = document.createElement('div');
+        menu.className = 'sd-custom-select-menu';
+        menu.setAttribute('role', 'listbox');
+
+        wrapper.append(trigger, menu);
+        sel.parentNode.insertBefore(wrapper, sel.nextSibling);
+
+        function syncOptions() {
+            menu.innerHTML = '';
+            const opts = Array.from(sel.options);
+            const selectedOpt = opts.find((o) => o.value === sel.value) || opts[0];
+            labelSpan.textContent = selectedOpt ? selectedOpt.textContent : 'Pilih...';
+
+            opts.forEach((opt) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'sd-custom-select-option' + (opt.value === sel.value ? ' selected' : '');
+                item.innerHTML = `<span class="text-truncate">${escapeHtml(opt.textContent || '')}</span>` +
+                    (opt.value === sel.value ? '<i class="bi bi-check2"></i>' : '');
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sel.value = opt.value;
+                    sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    wrapper.classList.remove('open');
+                    syncOptions();
+                });
+                menu.appendChild(item);
+            });
+        }
+
+        syncOptions();
+        sel.addEventListener('change', syncOptions);
+        new MutationObserver(syncOptions).observe(sel, { childList: true, subtree: true });
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.querySelectorAll('.sd-custom-select.open, .sd-custom-date.open').forEach((el) => {
+                if (el !== wrapper) el.classList.remove('open');
+            });
+            wrapper.classList.toggle('open');
+        });
+    }
+
+    function enhanceDateInput(inp) {
+        if (!inp || inp.dataset.sdEnhanced === '1') return;
+        inp.dataset.sdEnhanced = '1';
+        inp.classList.add('d-none');
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'sd-custom-date';
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'sd-custom-date-trigger';
+        const icon = document.createElement('i');
+        icon.className = 'bi bi-calendar3 text-primary';
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'text-truncate';
+        trigger.append(icon, labelSpan);
+
+        const popover = document.createElement('div');
+        popover.className = 'sd-custom-date-popover';
+        wrapper.append(trigger, popover);
+        inp.parentNode.insertBefore(wrapper, inp.nextSibling);
+
+        let viewDate = inp.value ? new Date(inp.value + 'T00:00:00') : new Date();
+        if (isNaN(viewDate.getTime())) viewDate = new Date();
+
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+
+        function updateLabel() {
+            if (inp.value) {
+                const d = new Date(inp.value + 'T00:00:00');
+                labelSpan.textContent = isNaN(d.getTime())
+                    ? inp.value
+                    : `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            } else {
+                labelSpan.textContent = 'Pilih tanggal';
+            }
+        }
+
+        function renderCalendar() {
+            const year = viewDate.getFullYear();
+            const month = viewDate.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const todayIso = new Date().toISOString().slice(0, 10);
+
+            popover.innerHTML = `
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <button type="button" class="btn btn-sm btn-light px-2 py-1 sd-cal-prev"><i class="bi bi-chevron-left"></i></button>
+                    <strong class="small">${months[month]} ${year}</strong>
+                    <button type="button" class="btn btn-sm btn-light px-2 py-1 sd-cal-next"><i class="bi bi-chevron-right"></i></button>
+                </div>
+                <div class="sd-cal-grid text-center mb-1">
+                    ${days.map((d) => `<span class="text-body-secondary" style="font-size:0.7rem;font-weight:600">${d}</span>`).join('')}
+                </div>
+                <div class="sd-cal-grid sd-cal-days"></div>
+            `;
+
+            const grid = popover.querySelector('.sd-cal-days');
+            for (let i = 0; i < startOffset; i++) {
+                grid.appendChild(document.createElement('span'));
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sd-cal-day' +
+                    (inp.value === iso ? ' selected' : '') +
+                    (todayIso === iso ? ' today' : '');
+                btn.textContent = String(d);
+                if (inp.min && iso < inp.min) btn.disabled = true;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    inp.value = iso;
+                    inp.dispatchEvent(new Event('input', { bubbles: true }));
+                    inp.dispatchEvent(new Event('change', { bubbles: true }));
+                    updateLabel();
+                    wrapper.classList.remove('open');
+                });
+                grid.appendChild(btn);
+            }
+
+            popover.querySelector('.sd-cal-prev').addEventListener('click', (e) => {
+                e.stopPropagation();
+                viewDate = new Date(year, month - 1, 1);
+                renderCalendar();
+            });
+            popover.querySelector('.sd-cal-next').addEventListener('click', (e) => {
+                e.stopPropagation();
+                viewDate = new Date(year, month + 1, 1);
+                renderCalendar();
+            });
+        }
+
+        updateLabel();
+        inp.addEventListener('change', updateLabel);
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (inp.value) {
+                const parsed = new Date(inp.value + 'T00:00:00');
+                if (!isNaN(parsed.getTime())) viewDate = parsed;
+            }
+            renderCalendar();
+            document.querySelectorAll('.sd-custom-select.open, .sd-custom-date.open').forEach((el) => {
+                if (el !== wrapper) el.classList.remove('open');
+            });
+            wrapper.classList.toggle('open');
+        });
+    }
+
+    function enhanceFormControls(root = document) {
+        root.querySelectorAll('select.form-select').forEach(enhanceSelect);
+        root.querySelectorAll('input[type="date"]').forEach(enhanceDateInput);
+    }
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.sd-custom-select.open, .sd-custom-date.open').forEach((el) => {
+            el.classList.remove('open');
+        });
+    });
+
     return {
         getToken, setAuth, clearAuth, getUser, requireAuth,
         api, toast, confirmModal, setBtnLoading,
         formatCurrency, formatDate, formatDateTime,
         bookingStatusBadge, paymentStatusBadge, roomStatusBadge,
         skeletonRows, emptyStateRow, errorStateRow, escapeHtml,
-        renderPagination, initTheme, toggleTheme,
+        renderPagination, initTheme, toggleTheme, enhanceFormControls,
     };
 })();

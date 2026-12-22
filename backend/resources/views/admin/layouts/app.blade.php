@@ -84,6 +84,23 @@
         StayDirect.clearAuth();
         window.location.href = '/admin/login';
     });
+
+    window.sdToggleDrawerSize = function (btn) {
+        const drawer = btn.closest('.sd-side-drawer');
+        if (!drawer) return;
+        const expanded = drawer.classList.toggle('expanded');
+        const icon = btn.querySelector('i');
+        const label = btn.querySelector('span');
+        if (icon) icon.className = expanded ? 'bi bi-arrows-angle-contract' : 'bi bi-arrows-angle-expand';
+        if (label) label.textContent = expanded ? 'Perkecil' : 'Perbesar';
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        StayDirect.enhanceFormControls();
+    });
+    document.addEventListener('show.bs.offcanvas', (e) => {
+        if (e.target) StayDirect.enhanceFormControls(e.target);
+    });
 </script>
 @stack('scripts')
 </body>

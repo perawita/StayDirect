@@ -13,6 +13,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Gallery', to: '/gallery' },
   { label: 'Location', to: '/#location' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Admin', to: '/admin' },
 ];
 
 export const Navbar: React.FC = () => {

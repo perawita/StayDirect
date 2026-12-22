@@ -5,6 +5,8 @@ import { RoomCard } from '../components/accommodation/RoomCard';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { PageTransition } from '../components/common/PageTransition';
 import { CTASection } from '../components/common/CTASection';
+import { FormSelect } from '../components/common/FormControls';
+import { Button } from '../components/common/Button';
 
 type PriceRange = 'all' | 'under-2.5' | '2.5-5' | 'above-5';
 type SortOrder = 'default' | 'price-asc' | 'price-desc';
@@ -70,53 +72,59 @@ export const AccommodationPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:items-center gap-3">
               {/* Capacity */}
-              <select
-                aria-label="Filter kapasitas tamu"
-                value={capacityFilter}
-                onChange={(e) => setCapacityFilter(Number(e.target.value))}
-                className="rounded-xl border border-[#E9E1D2] bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#292D2B] focus:border-[#244A3C] focus:outline-none"
-              >
-                <option value={0}>Semua Kapasitas</option>
-                <option value={2}>Minimal 2 Tamu</option>
-                <option value={3}>Minimal 3 Tamu</option>
-                <option value={4}>Minimal 4 Tamu</option>
-                <option value={6}>Minimal 6 Tamu</option>
-              </select>
+              <FormSelect
+                ariaLabel="Filter kapasitas tamu"
+                value={String(capacityFilter)}
+                onChange={(val) => setCapacityFilter(Number(val))}
+                surfaceClassName="bg-[#FAF9F6]"
+                className="lg:w-44"
+                options={[
+                  { value: '0', label: 'Semua Kapasitas' },
+                  { value: '2', label: 'Minimal 2 Tamu' },
+                  { value: '3', label: 'Minimal 3 Tamu' },
+                  { value: '4', label: 'Minimal 4 Tamu' },
+                  { value: '6', label: 'Minimal 6 Tamu' },
+                ]}
+              />
 
               {/* Price Range */}
-              <select
-                aria-label="Filter rentang harga"
+              <FormSelect
+                ariaLabel="Filter rentang harga"
                 value={priceRange}
-                onChange={(e) => setPriceRange(e.target.value as PriceRange)}
-                className="rounded-xl border border-[#E9E1D2] bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#292D2B] focus:border-[#244A3C] focus:outline-none"
-              >
-                <option value="all">Semua Harga</option>
-                <option value="under-2.5">Di bawah Rp 2.500.000</option>
-                <option value="2.5-5">Rp 2.500.000 – Rp 5.000.000</option>
-                <option value="above-5">Di atas Rp 5.000.000</option>
-              </select>
+                onChange={(val) => setPriceRange(val as PriceRange)}
+                surfaceClassName="bg-[#FAF9F6]"
+                className="lg:w-56"
+                options={[
+                  { value: 'all', label: 'Semua Harga' },
+                  { value: 'under-2.5', label: 'Di bawah Rp 2.500.000' },
+                  { value: '2.5-5', label: 'Rp 2.500.000 – Rp 5.000.000' },
+                  { value: 'above-5', label: 'Di atas Rp 5.000.000' },
+                ]}
+              />
 
               {/* Sorting */}
-              <select
-                aria-label="Urutkan harga"
+              <FormSelect
+                ariaLabel="Urutkan harga"
                 value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-                className="rounded-xl border border-[#E9E1D2] bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#292D2B] focus:border-[#244A3C] focus:outline-none"
-              >
-                <option value="default">Urutan Rekomendasi</option>
-                <option value="price-asc">Harga Terendah ke Tertinggi</option>
-                <option value="price-desc">Harga Tertinggi ke Terendah</option>
-              </select>
+                onChange={(val) => setSortOrder(val as SortOrder)}
+                surfaceClassName="bg-[#FAF9F6]"
+                className="lg:w-56"
+                options={[
+                  { value: 'default', label: 'Urutan Rekomendasi' },
+                  { value: 'price-asc', label: 'Harga Terendah ke Tertinggi' },
+                  { value: 'price-desc', label: 'Harga Tertinggi ke Terendah' },
+                ]}
+              />
 
               {(capacityFilter !== 0 || priceRange !== 'all' || sortOrder !== 'default') && (
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
+                  size="sm"
                   onClick={handleReset}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E9E1D2] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#777D77] hover:text-[#244A3C] transition-colors"
+                  leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  <span>Reset</span>
-                </button>
+                  Reset
+                </Button>
               )}
             </div>
           </div>

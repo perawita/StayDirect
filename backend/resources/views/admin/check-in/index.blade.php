@@ -58,75 +58,78 @@
     </div>
 </div>
 
-<!-- Modal Check-in -->
-<div class="modal fade" id="checkInModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <form id="checkInForm" class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold">Konfirmasi Check-in Tamu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<!-- Side Drawer Check-in -->
+<div class="offcanvas offcanvas-end sd-side-drawer" tabindex="-1" id="checkInModal" aria-hidden="true">
+    <form id="checkInForm" class="d-flex flex-column h-100">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0">Konfirmasi Check-in Tamu</h5>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" onclick="sdToggleDrawerSize(this)" title="Perbesar / Perkecil Drawer">
+                    <i class="bi bi-arrows-angle-expand"></i><span>Perbesar</span>
+                </button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="ciBookingId">
-                <div class="row g-3 bg-body-tertiary p-3 rounded-3 mb-3 small">
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Kode Booking</span><strong id="ciMCode">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Nama Tamu</span><strong id="ciMGuest">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Nomor HP</span><strong id="ciMPhone">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Kamar / Tipe</span><strong id="ciMRoom">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Jadwal Menginap</span><strong id="ciMDates">-</strong></div>
-                    <div class="col-md-4"><span class="text-body-secondary d-block">Total & Status Bayar</span><strong id="ciMPayment">-</strong></div>
-                </div>
+        </div>
+        <div class="offcanvas-body flex-grow-1 overflow-auto">
+            <input type="hidden" id="ciBookingId">
+            <div class="row g-3 bg-body-tertiary p-3 rounded-3 mb-3 small">
+                <div class="col-md-4"><span class="text-body-secondary d-block">Kode Booking</span><strong id="ciMCode">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Nama Tamu</span><strong id="ciMGuest">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Nomor HP</span><strong id="ciMPhone">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Kamar / Tipe</span><strong id="ciMRoom">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Jadwal Menginap</span><strong id="ciMDates">-</strong></div>
+                <div class="col-md-4"><span class="text-body-secondary d-block">Total & Status Bayar</span><strong id="ciMPayment">-</strong></div>
+            </div>
 
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Tipe Identitas</label>
-                        <select id="ciIdType" class="form-select">
-                            <option value="ktp">KTP</option>
-                            <option value="passport">Passport</option>
-                            <option value="sim">SIM</option>
-                            <option value="kitas">KITAS</option>
-                        </select>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Tipe Identitas</label>
+                    <select id="ciIdType" class="form-select">
+                        <option value="ktp">KTP</option>
+                        <option value="passport">Passport</option>
+                        <option value="sim">SIM</option>
+                        <option value="kitas">KITAS</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Nomor Identitas</label>
+                    <input type="text" id="ciIdNumber" class="form-control" placeholder="Nomor KTP / Passport">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Deposit Jaminan (Rp)</label>
+                    <input type="number" id="ciDeposit" class="form-control" value="0" min="0">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Metode Deposit</label>
+                    <select id="ciDepositMethod" class="form-select">
+                        <option value="cash">Cash</option>
+                        <option value="qris">QRIS</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="credit_card">Credit Card</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ciIdentityVerified" required>
+                        <label class="form-check-label small fw-semibold" for="ciIdentityVerified">
+                            Saya telah memverifikasi identitas asli tamu sesuai data booking
+                        </label>
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Nomor Identitas</label>
-                        <input type="text" id="ciIdNumber" class="form-control" placeholder="Nomor KTP / Passport">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Deposit Jaminan (Rp)</label>
-                        <input type="number" id="ciDeposit" class="form-control" value="0" min="0">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Metode Deposit</label>
-                        <select id="ciDepositMethod" class="form-select">
-                            <option value="cash">Cash</option>
-                            <option value="qris">QRIS</option>
-                            <option value="bank_transfer">Bank Transfer</option>
-                            <option value="debit_card">Debit Card</option>
-                            <option value="credit_card">Credit Card</option>
-                        </select>
-                    </div>
-                    <div class="col-12">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="ciIdentityVerified" required>
-                            <label class="form-check-label small fw-semibold" for="ciIdentityVerified">
-                                Saya telah memverifikasi identitas asli tamu sesuai data booking
-                            </label>
-                        </div>
-                        <div class="form-check mt-1">
-                            <input class="form-check-input" type="checkbox" id="ciAllowEarly">
-                            <label class="form-check-label small" for="ciAllowEarly">
-                                Izinkan early check-in (jika sebelum tanggal jadwal)
-                            </label>
-                        </div>
+                    <div class="form-check mt-1">
+                        <input class="form-check-input" type="checkbox" id="ciAllowEarly">
+                        <label class="form-check-label small" for="ciAllowEarly">
+                            Izinkan early check-in (jika sebelum tanggal jadwal)
+                        </label>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" id="confirmCheckInBtn" class="btn btn-primary px-4">Konfirmasi Check-in</button>
-            </div>
-        </form>
-    </div>
+        </div>
+        <div class="sd-drawer-footer d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Batal</button>
+            <button type="submit" id="confirmCheckInBtn" class="btn btn-primary px-4">Konfirmasi Check-in</button>
+        </div>
+    </form>
 </div>
 @endsection
 
@@ -196,7 +199,7 @@ function openCheckInModal(b) {
     document.getElementById('ciIdType').value = b.guest?.identity_type || 'ktp';
     document.getElementById('ciIdNumber').value = b.guest?.identity_number || '';
     document.getElementById('ciIdentityVerified').checked = false;
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('checkInModal')).show();
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('checkInModal')).show();
 }
 
 document.getElementById('checkInForm').addEventListener('submit', async (e) => {
@@ -217,7 +220,7 @@ document.getElementById('checkInForm').addEventListener('submit', async (e) => {
                 allow_early_check_in: document.getElementById('ciAllowEarly').checked,
             }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('checkInModal')).hide();
+        bootstrap.Offcanvas.getInstance(document.getElementById('checkInModal')).hide();
         StayDirect.toast('Check-in berhasil diproses! Status kamar kini Occupied.');
         loadCheckInData();
     } catch (err) {

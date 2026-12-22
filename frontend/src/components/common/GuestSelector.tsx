@@ -21,11 +21,13 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
       <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#777D77]">
         {label}
       </span>
-      <div className="flex items-center justify-between rounded-xl border border-[#E9E1D2] bg-[#FAF9F6] px-3.5 py-2">
-        <div className="flex items-center gap-2 text-sm font-medium text-[#292D2B]">
-          <Users className="h-4 w-4 text-[#244A3C]" />
-          <span>
-            {value} {value === 1 ? 'Tamu' : 'Tamu'}
+      <div className="flex min-h-[46px] items-center justify-between rounded-xl border border-[#D9CEBA] bg-white px-3 py-1.5 transition-colors hover:border-[#A8B9A1]">
+        <div className="flex items-center gap-2.5 text-sm font-medium text-[#292D2B]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FAF9F6] text-[#C5A46D]">
+            <Users className="h-3.5 w-3.5" />
+          </span>
+          <span className="tabular-nums font-semibold text-[#244A3C]">
+            {value} Tamu
           </span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -34,7 +36,7 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
             onClick={() => onChange(Math.max(min, value - 1))}
             disabled={value <= min}
             aria-label="Kurangi jumlah tamu"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E9E1D2] bg-white text-[#244A3C] transition-colors hover:bg-[#E9E1D2]/50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E9E1D2] bg-[#FAF9F6] text-[#244A3C] transition-all hover:bg-[#244A3C] hover:text-[#FAF9F6] hover:border-[#244A3C] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
@@ -43,7 +45,7 @@ export const GuestSelector: React.FC<GuestSelectorProps> = ({
             onClick={() => onChange(Math.min(max, value + 1))}
             disabled={value >= max}
             aria-label="Tambah jumlah tamu"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E9E1D2] bg-white text-[#244A3C] transition-colors hover:bg-[#E9E1D2]/50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E9E1D2] bg-[#FAF9F6] text-[#244A3C] transition-all hover:bg-[#244A3C] hover:text-[#FAF9F6] hover:border-[#244A3C] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>

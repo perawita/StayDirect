@@ -56,59 +56,62 @@
     </div>
 </div>
 
-<!-- Modal Tambah/Edit Kamar -->
-<div class="modal fade" id="roomModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <form id="roomForm" class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold" id="roomModalTitle">Tambah Kamar</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<!-- Side Drawer Tambah/Edit Kamar -->
+<div class="offcanvas offcanvas-end sd-side-drawer" tabindex="-1" id="roomModal" aria-hidden="true">
+    <form id="roomForm" class="d-flex flex-column h-100">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0" id="roomModalTitle">Tambah Kamar</h5>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" onclick="sdToggleDrawerSize(this)" title="Perbesar / Perkecil Drawer">
+                    <i class="bi bi-arrows-angle-expand"></i><span>Perbesar</span>
+                </button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="rmId">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Tipe Kamar</label>
-                        <select id="rmTypeId" class="form-select" required></select>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Nomor Kamar</label>
-                        <input type="text" id="rmNumber" class="form-control" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Lantai</label>
-                        <input type="number" id="rmFloor" class="form-control" value="1" min="1" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Kapasitas</label>
-                        <input type="number" id="rmCapacity" class="form-control" value="2" min="1" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Harga/Malam</label>
-                        <input type="number" id="rmPrice" class="form-control" min="0" required>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label small fw-semibold">Status Kamar</label>
-                        <select id="rmStatus" class="form-select">
-                            <option value="available">Available</option>
-                            <option value="occupied">Occupied</option>
-                            <option value="cleaning">Cleaning</option>
-                            <option value="maintenance">Maintenance</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label small fw-semibold">Deskripsi</label>
-                        <textarea id="rmDesc" class="form-control" rows="2"></textarea>
-                    </div>
+        </div>
+        <div class="offcanvas-body flex-grow-1 overflow-auto">
+            <input type="hidden" id="rmId">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Tipe Kamar</label>
+                    <select id="rmTypeId" class="form-select" required></select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Nomor Kamar</label>
+                    <input type="text" id="rmNumber" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Lantai</label>
+                    <input type="number" id="rmFloor" class="form-control" value="1" min="1" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Kapasitas</label>
+                    <input type="number" id="rmCapacity" class="form-control" value="2" min="1" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Harga/Malam</label>
+                    <input type="number" id="rmPrice" class="form-control" min="0" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Status Kamar</label>
+                    <select id="rmStatus" class="form-select">
+                        <option value="available">Available</option>
+                        <option value="occupied">Occupied</option>
+                        <option value="cleaning">Cleaning</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Deskripsi</label>
+                    <textarea id="rmDesc" class="form-control" rows="2"></textarea>
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" id="saveRoomBtn" class="btn btn-primary">Simpan</button>
-            </div>
-        </form>
-    </div>
+        </div>
+        <div class="sd-drawer-footer d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Batal</button>
+            <button type="submit" id="saveRoomBtn" class="btn btn-primary">Simpan</button>
+        </div>
+    </form>
 </div>
 @endsection
 
@@ -208,7 +211,7 @@ function openAddRoomModal() {
     document.getElementById('roomModalTitle').textContent = 'Tambah Kamar';
     document.getElementById('rmId').value = '';
     document.getElementById('roomForm').reset();
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('roomModal')).show();
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('roomModal')).show();
 }
 
 function openEditRoomModal(r) {
@@ -221,7 +224,7 @@ function openEditRoomModal(r) {
     document.getElementById('rmPrice').value = r.price_per_night;
     document.getElementById('rmStatus').value = r.room_status;
     document.getElementById('rmDesc').value = r.description || '';
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('roomModal')).show();
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('roomModal')).show();
 }
 
 document.getElementById('roomForm').addEventListener('submit', async (e) => {
@@ -245,7 +248,7 @@ document.getElementById('roomForm').addEventListener('submit', async (e) => {
             method: id ? 'PUT' : 'POST',
             body: JSON.stringify(payload),
         });
-        bootstrap.Modal.getInstance(document.getElementById('roomModal')).hide();
+        bootstrap.Offcanvas.getInstance(document.getElementById('roomModal')).hide();
         StayDirect.toast('Data kamar berhasil disimpan.');
         loadRooms();
     } catch (err) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Leaf, HeartHandshake, SunMedium } from 'lucide-react';
+import { BedDouble, Leaf, HeartHandshake, SunMedium } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { LUXURY_EASE } from '../common/MotionPrimitives';
 
@@ -10,7 +10,7 @@ const PILLARS = [
     title: 'Comfortable Stay',
     description:
       'Setiap unit dirancang dengan tempat tidur berkualitas hotel bintang lima, pencahayaan lembut, dan insulasi suara yang menenangkan.',
-    icon: Sparkles,
+    icon: BedDouble,
   },
   {
     number: '02',

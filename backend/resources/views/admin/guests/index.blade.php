@@ -30,33 +30,36 @@
     </div>
 </div>
 
-<!-- Modal Tambah/Edit Tamu -->
-<div class="modal fade" id="guestModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <form id="guestForm" class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold" id="guestModalTitle">Tambah Tamu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<!-- Side Drawer Tambah/Edit Tamu -->
+<div class="offcanvas offcanvas-end sd-side-drawer" tabindex="-1" id="guestModal" aria-hidden="true">
+    <form id="guestForm" class="d-flex flex-column h-100">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0" id="guestModalTitle">Tambah Tamu</h5>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" onclick="sdToggleDrawerSize(this)" title="Perbesar / Perkecil Drawer">
+                    <i class="bi bi-arrows-angle-expand"></i><span>Perbesar</span>
+                </button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="gId">
-                <div class="row g-3">
-                    <div class="col-12"><label class="form-label small fw-semibold">Nama Lengkap</label><input type="text" id="gName" class="form-control" required></div>
-                    <div class="col-md-6"><label class="form-label small fw-semibold">No. HP</label><input type="text" id="gPhone" class="form-control" required></div>
-                    <div class="col-md-6"><label class="form-label small fw-semibold">Email</label><input type="email" id="gEmail" class="form-control"></div>
-                    <div class="col-md-5"><label class="form-label small fw-semibold">Tipe Identitas</label>
-                        <select id="gIdType" class="form-select"><option value="">-</option><option value="ktp">KTP</option><option value="passport">Passport</option><option value="sim">SIM</option><option value="kitas">KITAS</option></select>
-                    </div>
-                    <div class="col-md-7"><label class="form-label small fw-semibold">No. Identitas</label><input type="text" id="gIdNum" class="form-control"></div>
-                    <div class="col-12"><label class="form-label small fw-semibold">Alamat</label><textarea id="gAddress" class="form-control" rows="2"></textarea></div>
+        </div>
+        <div class="offcanvas-body flex-grow-1 overflow-auto">
+            <input type="hidden" id="gId">
+            <div class="row g-3">
+                <div class="col-12"><label class="form-label small fw-semibold">Nama Lengkap</label><input type="text" id="gName" class="form-control" required></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">No. HP</label><input type="text" id="gPhone" class="form-control" required></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Email</label><input type="email" id="gEmail" class="form-control"></div>
+                <div class="col-md-5"><label class="form-label small fw-semibold">Tipe Identitas</label>
+                    <select id="gIdType" class="form-select"><option value="">-</option><option value="ktp">KTP</option><option value="passport">Passport</option><option value="sim">SIM</option><option value="kitas">KITAS</option></select>
                 </div>
+                <div class="col-md-7"><label class="form-label small fw-semibold">No. Identitas</label><input type="text" id="gIdNum" class="form-control"></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Alamat</label><textarea id="gAddress" class="form-control" rows="2"></textarea></div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" id="saveGuestBtn" class="btn btn-primary">Simpan</button>
-            </div>
-        </form>
-    </div>
+        </div>
+        <div class="sd-drawer-footer d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Batal</button>
+            <button type="submit" id="saveGuestBtn" class="btn btn-primary">Simpan</button>
+        </div>
+    </form>
 </div>
 
 <!-- Modal Riwayat Tamu -->
@@ -114,7 +117,7 @@ function openAddGuestModal() {
     document.getElementById('guestModalTitle').textContent = 'Tambah Tamu';
     document.getElementById('gId').value = '';
     document.getElementById('guestForm').reset();
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('guestModal')).show();
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('guestModal')).show();
 }
 
 function openEditGuestModal(g) {
@@ -126,7 +129,7 @@ function openEditGuestModal(g) {
     document.getElementById('gIdType').value = g.identity_type || '';
     document.getElementById('gIdNum').value = g.identity_number || '';
     document.getElementById('gAddress').value = g.address || '';
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('guestModal')).show();
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('guestModal')).show();
 }
 
 async function viewGuestHistory(id, name) {
@@ -173,7 +176,7 @@ document.getElementById('guestForm').addEventListener('submit', async (e) => {
                 address: document.getElementById('gAddress').value.trim() || null,
             }),
         });
-        bootstrap.Modal.getInstance(document.getElementById('guestModal')).hide();
+        bootstrap.Offcanvas.getInstance(document.getElementById('guestModal')).hide();
         StayDirect.toast('Data tamu berhasil disimpan.');
         loadGuests();
     } catch (err) {

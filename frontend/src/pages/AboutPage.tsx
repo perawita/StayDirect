@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Leaf, ShieldCheck, Sparkles, Compass } from 'lucide-react';
+import { ArrowRight, Leaf, ShieldCheck, Layers, Compass } from 'lucide-react';
 import { FACILITIES } from '../data/facilities';
 import { VILLA_ASSETS } from '../data/assets';
 import { FacilityCard } from '../components/home/FacilityCard';
@@ -17,7 +17,7 @@ const VALUES = [
       'Setiap bangunan ditempatkan secara selaras dengan kontur taman hijau untuk menjaga kesejukan alami dan ketenangan visual.',
   },
   {
-    icon: Sparkles,
+    icon: Layers,
     title: 'Minimalis & Elegan',
     description:
       'Mengutamakan garis desain bersih, palet warna bumi yang hangat, serta material berkualitas tinggi tanpa dekorasi berlebihan.',

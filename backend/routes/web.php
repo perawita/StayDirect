@@ -19,6 +19,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/rooms', [AdminPageController::class, 'rooms'])->name('rooms.index');
     Route::get('/guests', [AdminPageController::class, 'guests'])->name('guests.index');
     Route::get('/payments', [AdminPageController::class, 'payments'])->name('payments.index');
+    Route::get('/calendar-sync', [AdminPageController::class, 'calendarSync'])->name('calendar-sync.index');
     Route::get('/reports', [AdminPageController::class, 'reports'])->name('reports.index');
     Route::get('/settings', [AdminPageController::class, 'settings'])->name('settings.index');
 });

@@ -16,23 +16,43 @@ import { GalleryPage } from './pages/GalleryPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { FAQPage } from './pages/FAQPage';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
-function AnimatedRoutes() {
+function AppShell() {
   const location = useLocation();
-  return (
-    <AnimatePresence mode="wait">
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  if (isAdminRoute) {
+    return (
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/accommodation" element={<AccommodationPage />} />
-        <Route path="/accommodation/:slug" element={<RoomDetailPage />} />
-        <Route path="/booking" element={<BookingPage />} />
-        <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/faq" element={<FAQPage />} />
-        <Route path="*" element={<HomePage />} />
+        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/admin/*" element={<AdminDashboardPage />} />
       </Routes>
-    </AnimatePresence>
+    );
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#292D2B]">
+      <ScrollProgressBar />
+      <Navbar />
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/accommodation" element={<AccommodationPage />} />
+            <Route path="/accommodation/:slug" element={<RoomDetailPage />} />
+            <Route path="/booking" element={<BookingPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </AnimatePresence>
+      </main>
+      <Footer />
+      <WhatsAppFloatingButton />
+    </div>
   );
 }
 
@@ -43,15 +63,7 @@ export function App() {
         <BrowserRouter>
           <Preloader />
           <ScrollToTop />
-          <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#292D2B]">
-            <ScrollProgressBar />
-            <Navbar />
-            <main className="flex-1">
-              <AnimatedRoutes />
-            </main>
-            <Footer />
-            <WhatsAppFloatingButton />
-          </div>
+          <AppShell />
         </BrowserRouter>
       </BookingProvider>
     </ToastProvider>
